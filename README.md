@@ -123,10 +123,9 @@ The project uses a **Gradient Boosting Classifier** with hyperparameter tuning v
 ## 🚀 Setup and Installation
 
 ### Prerequisites
-- Docker and Docker Compose
-- Git
+- Python 3.8+ (Local Setup) OR Docker & Docker Compose
 
-### Quick Start
+### Quick Start (With Docker)
 
 1. Start the application:
    ```bash
@@ -137,27 +136,42 @@ The project uses a **Gradient Boosting Classifier** with hyperparameter tuning v
    - Streamlit Dashboard: http://localhost:8501
    - FastAPI Documentation: http://localhost:8000/docs
 
-### Manual Setup (Without Docker)
+### Local Setup (Without Docker - Offline / Local CSV Fallback Mode)
 
-1. Setup PostgreSQL database:
+The application is equipped with **resilient offline fallbacks**. If no PostgreSQL database is running, both the Streamlit Dashboard and the model training scripts will automatically fall back to reading, cleaning, and preprocessing the local dataset at `data/Telco-Customer-Churn.csv` out-of-the-box!
+
+1. Create a Python virtual environment:
    ```bash
-   psql -U postgres -c "CREATE DATABASE churn_db;"
-   psql -U postgres -d churn_db -f postgres/create_schema.sql
+   python -m venv .venv
+   .venv\Scripts\activate
    ```
 
-2. Install backend dependencies:
+2. Install dependencies:
+   ```bash
+   pip install -r backend/api/requirements.txt
+   pip install -r frontend/requirements.txt
+   pip install psycopg2-binary matplotlib statsmodels
+   ```
+
+3. Train/update the ML Model (Optional - pre-trained model is already included):
+   ```bash
+   # On Windows:
+   $env:PYTHONIOENCODING="utf-8"
+   cd backend
+   python api/train_model.py
+   cd ..
+   ```
+
+4. Run the FastAPI Backend:
    ```bash
    cd backend
-   pip install -r api/requirements.txt
-   python api/train_model.py
-   uvicorn api.main:app --reload
+   python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
    ```
 
-3. Install frontend dependencies:
+5. Run the Streamlit Frontend:
    ```bash
    cd frontend
-   pip install -r requirements.txt
-   streamlit run app.py
+   python -m streamlit run app.py
    ```
 
 ## 📚 API Documentation
@@ -197,7 +211,5 @@ Sample response:
 
 For questions, feedback, or collaboration opportunities, please reach out:
 
-- Email: sumitdubeybharadwaj@gmail.com
----
-
-⭐ If you find this project useful, please consider giving it a star on GitHub!
+- **Author**: Sudeep
+- **GitHub Repository**: [Predictive-Analytics-for-Customer-Churn](https://github.com/Sudeepkr101/Predictive-Analytics-for-customer-churn.git)

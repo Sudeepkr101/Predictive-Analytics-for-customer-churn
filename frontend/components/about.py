@@ -43,7 +43,7 @@ def about_tab():
             </p>
             <h3 style="color: #f0f0f0;">Contact & Credits</h3>
             <p>
-                For more details, please refer to the project documentation on GitHub. For questions or suggestions, contact us at <em>your-email@example.com</em>.
+                For more details, please refer to the project documentation on <a href="https://github.com/Sudeepkr101/Predictive-Analytics-for-customer-churn.git" target="_blank" style="color: #007BFF;">GitHub</a>. For questions or suggestions, contact <strong>Sudeep</strong>.
             </p>
         </div>
         """, 

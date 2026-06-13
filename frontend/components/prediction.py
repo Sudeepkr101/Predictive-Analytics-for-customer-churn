@@ -2,8 +2,8 @@ import streamlit as st
 import requests
 import os
 
-# Try to read from the environment, defaulting to the Compose service name:
-API_URL = os.getenv("API_URL", "http://backend:8000")
+# Try to read from the environment, defaulting to local host:
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 def prediction_form():
     st.header("🔮 Customer Churn Prediction")
